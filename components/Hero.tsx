@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, Github, Linkedin, Mail } from "lucide-react";
-import { profile } from "@/lib/data";
+import { ArrowRight, Award, Github, Linkedin, Mail } from "lucide-react";
+import { highlights, profile } from "@/lib/data";
+import { CountUp } from "@/components/CountUp";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 18 },
@@ -20,27 +21,62 @@ export function Hero() {
       id="home"
       className="grid-faint relative overflow-hidden border-b border-navy-900/10 dark:border-paper/10"
     >
-      <div className="container-page grid grid-cols-1 gap-14 py-20 sm:py-28 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-32">
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-gold-300/20 blur-3xl dark:bg-gold-500/10"
+        animate={{ x: [0, 60, -20, 0], y: [0, 40, 80, 0] }}
+        transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute -right-24 bottom-0 h-[28rem] w-[28rem] rounded-full bg-navy-200/40 blur-3xl dark:bg-navy-600/20"
+        animate={{ x: [0, -50, 20, 0], y: [0, -60, -20, 0] }}
+        transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <div className="container-page relative grid grid-cols-1 gap-14 py-20 sm:py-28 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-32">
         <div>
           <motion.p
             variants={fadeUp}
             initial="hidden"
             animate="show"
             custom={0}
-            className="ms-index mb-6"
+            className="mb-6 flex flex-wrap items-center gap-4"
           >
-            §1 — CANDIDATE PROFILE
+            <span className="ms-index">§1 — CANDIDATE PROFILE</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-600/30 bg-emerald-50 px-3 py-1 text-[11px] font-medium text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-300">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              Open to Master&apos;s programmes &amp; analyst roles
+            </span>
           </motion.p>
 
-          <motion.h1
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={1}
-            className="text-balance font-display text-5xl font-medium leading-[1.05] tracking-tight text-navy-950 dark:text-paper sm:text-6xl lg:text-7xl"
+          <h1
+            aria-label={profile.name}
+            className="relative w-fit text-balance font-display text-5xl font-medium leading-[1.05] tracking-tight text-navy-950 dark:text-paper sm:text-6xl lg:text-7xl"
           >
-            {profile.name}
-          </motion.h1>
+            {profile.name.split(" ").map((word, i) => (
+              <span key={word} aria-hidden className="inline-block overflow-hidden pb-1 align-bottom">
+                <motion.span
+                  className="inline-block"
+                  initial={{ y: "105%", opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 0.15 + i * 0.12, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  {word}
+                  {"\u00a0"}
+                </motion.span>
+              </span>
+            ))}
+            <motion.span
+              aria-hidden
+              className="absolute -bottom-2 left-0 h-[3px] w-24 origin-left bg-gradient-to-r from-gold-400 to-gold-600"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ delay: 0.7, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            />
+          </h1>
 
           <motion.p
             variants={fadeUp}
@@ -123,6 +159,26 @@ export function Hero() {
               <Mail size={19} />
             </a>
           </motion.div>
+
+          <motion.dl
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            custom={6}
+            className="mt-12 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-sm border border-navy-900/10 bg-navy-900/10 dark:border-paper/10 dark:bg-paper/10 sm:grid-cols-4"
+          >
+            {highlights.map((h) => (
+              <div key={h.label} className="bg-paper/90 px-4 py-4 dark:bg-navy-950/90">
+                <dt className="sr-only">{h.label}</dt>
+                <dd className="font-mono text-2xl font-medium text-navy-950 dark:text-paper">
+                  <CountUp value={h.value} />
+                </dd>
+                <dd aria-hidden className="mt-1 text-[11px] leading-tight text-navy-500 dark:text-paper/50">
+                  {h.label}
+                </dd>
+              </div>
+            ))}
+          </motion.dl>
         </div>
 
         <motion.div
@@ -132,6 +188,17 @@ export function Hero() {
           className="relative mx-auto w-full max-w-sm"
         >
           <div className="absolute -inset-3 -z-10 border border-gold-400/40" />
+          <div className="absolute -inset-6 -z-20 bg-gradient-to-br from-gold-200/40 via-transparent to-navy-200/40 blur-2xl dark:from-gold-500/10 dark:to-navy-700/30" />
+          <motion.div
+            animate={{ y: [0, -6, 0] }}
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute left-[-1.5rem] top-8 z-10 flex items-center gap-2 rounded-sm border border-gold-500/40 bg-paper px-3 py-2 shadow-lg dark:bg-navy-900">
+            <Award size={16} className="text-gold-500" />
+            <div className="leading-tight">
+              <p className="text-[11px] font-semibold text-navy-900 dark:text-paper">Session Best Paper</p>
+              <p className="font-mono text-[9px] uppercase tracking-wider text-navy-500 dark:text-paper/50">IEEE WIECON-ECE 2026</p>
+            </div>
+          </motion.div>
 
           <Image
             src="/Sabbir%20formal%20pic.png"

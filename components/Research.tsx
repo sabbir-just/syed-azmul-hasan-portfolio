@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { SectionHeading } from "@/components/SectionHeading";
 import { research } from "@/lib/data";
+import { CountUp } from "@/components/CountUp";
 
 export function Research() {
   return (
@@ -38,7 +39,7 @@ export function Research() {
           {research.metrics.map((m) => (
             <div key={m.label} className="px-6 py-8 first:pl-0 sm:first:pl-8">
               <p className="font-mono text-3xl font-medium text-gold-400 sm:text-4xl">
-                {m.value}
+                <CountUp value={m.value} />
               </p>
               <p className="mt-2 font-mono text-[11px] uppercase tracking-widest text-paper/50">
                 {m.label}

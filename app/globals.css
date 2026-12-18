@@ -84,3 +84,8 @@ textarea:focus-visible {
 .text-balance {
   text-wrap: balance;
 }
+
+/* keep section headings clear of the sticky navbar when jumping via the menu */
+section[id] {
+  scroll-margin-top: 4rem;
+}

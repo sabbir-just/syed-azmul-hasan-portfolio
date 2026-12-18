@@ -21,7 +21,7 @@ const links = [
   },
   {
     label: "LinkedIn",
-    value: "syed-azmul-hasan-sabbir",
+    value: "syed-azmul-hasan",
     href: profile.linkedin,
     icon: Linkedin,
   },
@@ -30,6 +30,18 @@ const links = [
     value: "sabbir-just",
     href: profile.github,
     icon: Github,
+  },
+  {
+    label: "ORCID",
+    value: "0009-0001-2309-3954",
+    href: profile.orcid,
+    icon: ExternalLink,
+  },
+  {
+    label: "Kaggle",
+    value: "syedazmulhasansabbir",
+    href: profile.kaggle,
+    icon: ExternalLink,
   },
   {
     label: "WhatsApp",
@@ -77,7 +89,7 @@ export function Contact() {
           learning.
         </motion.p>
 
-        <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden border border-paper/10 bg-paper/10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden border border-paper/10 bg-paper/10 sm:grid-cols-2 lg:grid-cols-4">
           {links.map((l, i) => (
             <motion.a
               key={l.label}
@@ -88,7 +100,7 @@ export function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.5, delay: i * 0.06, ease: "easeOut" }}
-              className="group flex items-center justify-between gap-4 bg-navy-950 px-6 py-6 transition-colors hover:bg-navy-900"
+              className="group flex items-center justify-between gap-4 bg-navy-950 px-6 py-6 transition-colors hover:bg-navy-900 [&:hover_svg]:text-gold-300"
             >
               <div className="flex items-center gap-3">
                 <l.icon size={17} className="shrink-0 text-gold-400" />

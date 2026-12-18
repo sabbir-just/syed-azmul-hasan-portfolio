@@ -54,7 +54,7 @@ export default function RootLayout({
     "@type": "Person",
     name: profile.name,
     email: profile.email,
-    sameAs: [profile.linkedin, profile.github],
+    sameAs: [profile.linkedin, profile.github, profile.orcid, profile.kaggle],
     jobTitle: "AI/ML Researcher & Data Analyst",
     description: profile.tagline,
   };

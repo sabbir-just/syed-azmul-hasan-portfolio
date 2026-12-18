@@ -10,6 +10,7 @@ export function Experience() {
       <div className="container-page py-20 sm:py-28">
         <SectionHeading index="7" label="EXPERIENCE" title="Professional Experience" />
 
+        <div className="space-y-12">
         {experience.map((exp, i) => (
           <motion.div
             key={exp.role}
@@ -40,6 +41,7 @@ export function Experience() {
             </ul>
           </motion.div>
         ))}
+        </div>
       </div>
     </section>
   );

@@ -10,6 +10,7 @@ export function Leadership() {
       <div className="container-page py-20 sm:py-28">
         <SectionHeading index="8" label="LEADERSHIP" title="Leadership & Service" />
 
+        <div className="space-y-12">
         {leadership.map((l, i) => (
           <motion.div
             key={l.role}
@@ -40,6 +41,7 @@ export function Leadership() {
             </ul>
           </motion.div>
         ))}
+        </div>
       </div>
     </section>
   );
